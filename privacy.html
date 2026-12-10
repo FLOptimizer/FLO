@@ -191,18 +191,18 @@
 
     <section class="page-hero">
         <h1>Privacy Policy</h1>
-        <p>Last updated: December 8, 2026</p>
+        <p>Last updated: <!-- TRAVIS: set the effective date before publishing -->[DATE TO SET]</p>
     </section>
 
     <div class="content">
         <p>FINCH & POPPY CO. LLC ("us", "we", or "our") operates the FLO mobile application (the "Service"). This page informs you of our policies regarding the collection, use, and disclosure of personal data when you use our Service and the choices you have associated with that data.</p>
 
         <div class="callout">
-            <strong>Privacy First:</strong> FLO keeps your financial records on your device and in your own iCloud account. We don't sell your data, show ads, or track you across other apps or websites. A small amount of data does reach our servers, only for the optional features that need it: bank linking (Plaid) and push notifications for bank sync. This policy lists exactly what that is.
+            <strong>Privacy First:</strong> FLO keeps your financial records on your device and in your own iCloud account. We don't sell your data, show ads, or track you across other apps or websites. Bank sync is paused, so FLO currently sends nothing to our own servers. This policy explains what stays on your device, what goes to your iCloud account, and what our servers would receive if bank sync returns.
         </div>
 
         <h2>Information Collection and Use</h2>
-        <p>Most of what you enter in FLO never reaches us. The sections below describe what stays on your device, what goes to your iCloud account, and what our backend receives.</p>
+        <p>What you enter in FLO doesn't reach us. The sections below describe what stays on your device, what goes to your iCloud account, and what our backend would receive if bank sync returns.</p>
 
         <h3>Data Stored on Your Device</h3>
         <ul>
@@ -211,21 +211,22 @@
                     <li>Amounts, dates, merchants, categories, and notes</li>
                     <li>Budget allocations and spending limits</li>
                     <li>Invoice details, client information you enter, and payment tracking</li>
-                    <li>Business name and tax information you provide in settings</li>
+                    <li>Business name and tax information you provide in settings, including tax ID numbers (EIN or SSN) for your business and clients</li>
                     <li>Tax estimate calculations and quarterly reminders</li>
-                    <li>Receipt images and text extracted from them</li>
+                    <li>Receipt and bill images and text extracted from them</li>
                 </ul>
                 You can protect the app with Face ID, Touch ID, or a passcode.
             </li>
             <li><strong>Location Data:</strong> For mileage tracking, with your permission, FLO uses your location to record trips and calculate distances and IRS mileage deductions. Trip data is stored on your device and in your iCloud account, and is never sent to our servers. Background location is used only while you have mileage tracking turned on.</li>
-            <li><strong>Camera and Photos:</strong> For receipt scanning, with your permission, FLO uses your camera or photo library. Text is read from receipts on your device. Receipt images are kept in the app's container and are not uploaded to our servers.</li>
+            <li><strong>Camera and Photos:</strong> For receipt scanning, with your permission, FLO uses your camera or photo library. Text is read from receipts on your device. Receipt and bill images are stored with your other records, on your device and in your iCloud account if iCloud is on for FLO. They are never uploaded to our servers.</li>
             <li><strong>Assistant:</strong> FLO's Assistant uses Apple Intelligence, Apple's on-device language model, where your device supports it. Your questions and the financial data the Assistant reads to answer them are processed on your device and are not sent to us. Where Apple Intelligence isn't available, the Assistant answers common questions with built-in responses, also on your device.</li>
-            <li><strong>Spotlight:</strong> FLO adds your transactions, invoices, clients, accounts, budgets, and mileage trips to your device's Spotlight search index so you can find them from iOS search. This index stays on your device.</li>
+            <li><strong>Spotlight:</strong> FLO can add your transactions, invoices, clients, accounts, budgets, and mileage trips to your device's Spotlight search index so you can find them from iOS search. This index stays on your device. You can turn it off in FLO's Settings &gt; Passcode &amp; Biometrics &gt; Spotlight Search, and FLO removes everything from the index while App Lock is on, because Spotlight results appear outside the lock.</li>
+            <li><strong>Apple Watch and widgets:</strong> If you use FLO's Apple Watch app, complications, or Home Screen and Lock Screen widgets, FLO shares summaries such as spending totals, upcoming tax deadlines, and mileage with them. Your iPhone sends these to your paired Apple Watch directly using Apple's Watch connection, and widgets read them from storage shared only with FLO's own widgets. None of it goes to our servers. Widgets you add to the Lock Screen can be seen without unlocking your device.</li>
             <li><strong>Spending insights:</strong> Spending predictions and anomaly detection run on your device using only your data.</li>
         </ul>
 
         <h3>Data Our Servers Receive</h3>
-        <p>FLO uses a backend hosted by Supabase, Inc., which acts as our data processor. It receives only the following:</p>
+        <p><strong>Bank sync is paused.</strong> While it is paused, the app sends nothing to our backend. The list below describes what our backend, hosted by Supabase, Inc. as our data processor, receives when bank sync is available, and what it may still hold if you linked a bank or allowed notifications in an earlier version of FLO:</p>
         <ul>
             <li><strong>App user ID:</strong> A random identifier the app creates on your device. It is not your name, email, or Apple ID. It is sent with bank-linking and notification requests so our backend can tell your connections apart.</li>
             <li><strong>Bank linking (Plaid, optional):</strong> If you link a bank account, our backend stores the Plaid access token and item ID for that connection, and your account and transaction data from Plaid passes through it on the way to your device. See "Bank Account Linking" below.</li>
@@ -237,7 +238,7 @@
         <p>FLO no longer offers Sign in with Apple. If you used it in an earlier version, the name, email address, and Apple user identifier Apple provided remain only in your device's Keychain and were never sent to our servers. FLO uses that identifier only to recognize you as the same member of a shared household across your devices. To end the connection on Apple's side, go to iOS Settings > [your name] > Sign-In & Security > Sign in with Apple > FLO.</p>
 
         <h3>Notifications</h3>
-        <p>Reminders such as quarterly tax deadlines, invoice due dates, budget thresholds, and mileage tracking status are scheduled locally on your device. Bank-sync notifications are sent by our backend through Apple's push notification service, using the push notification token described above.</p>
+        <p>Reminders such as quarterly tax deadlines, invoice due dates, budget thresholds, and mileage tracking status are scheduled locally on your device. Bank-sync notifications, when bank sync is available, are sent by our backend through Apple's push notification service, using the push notification token described above. They are paused along with bank sync.</p>
 
         <h3>Usage and Diagnostic Data</h3>
         <p>FLO does not include any analytics, advertising, or crash-reporting SDKs, and does not send usage data or crash logs to us. If you choose to share analytics with app developers in iOS Settings, Apple may provide us with aggregated, anonymized crash and performance reports under Apple's own privacy policy.</p>
@@ -272,12 +273,12 @@
         </ul>
 
         <h2>Bank Account Linking (Plaid)</h2>
-        <p>Pro tier users can choose to link bank accounts through Plaid Inc. This involves:</p>
+        <p><strong>Bank sync is paused and can't be set up in the app right now.</strong> When it is available, Pro subscribers can choose to link bank accounts through Plaid Inc. This involves:</p>
         <ul>
             <li><strong>Data Retrieved:</strong> Account names, balances, and transaction history</li>
             <li><strong>Your Bank Login:</strong> You sign in to your bank inside Plaid's own screens. FLO and our servers never see or store your bank username or password.</li>
             <li><strong>Processing:</strong> Requests go through our Supabase backend over encrypted connections (HTTPS). Our backend stores the Plaid access token and item ID for each connection so the app can fetch updates. Your account and transaction data passes through the backend to your device, where it is stored with the rest of your records.</li>
-            <li><strong>Control:</strong> You can disconnect linked accounts at any time in the app</li>
+            <li><strong>Control:</strong> When bank sync is available, you can disconnect linked accounts at any time in the app. While it is paused, email us to have a connection from an earlier version removed (see "Data on Our Servers" below).</li>
             <li><strong>Third Party:</strong> Review Plaid's privacy policy at <a href="https://plaid.com/legal" target="_blank">plaid.com/legal</a></li>
         </ul>
 
@@ -286,7 +287,9 @@
         <ul>
             <li><strong>Device Storage:</strong> Data is stored in the app's sandboxed container, protected by iOS device encryption</li>
             <li><strong>App Lock:</strong> You can require Face ID, Touch ID, or a passcode to open the app</li>
-            <li><strong>Encrypted Connections:</strong> All communication with Plaid and our backend uses HTTPS</li>
+            <li><strong>Encrypted Sensitive Fields:</strong> Tax ID numbers (EIN or SSN) and vendor account numbers are stored in iCloud using CloudKit's encrypted fields, which are encrypted with keys kept in your iCloud Keychain</li>
+            <li><strong>Receipt Images:</strong> Receipt image files on your device are protected so they can't be read while your device is locked</li>
+            <li><strong>Encrypted Connections:</strong> All communication with Plaid and our backend, when bank sync is available, uses HTTPS</li>
             <li><strong>Exports:</strong> CSV and PDF exports are ordinary, unencrypted files. Once you share or save an export outside FLO, protect it as you would any financial document.</li>
         </ul>
         <p>However, remember that no method of transmission over the internet, or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your Personal Data, we cannot guarantee its absolute security.</p>
@@ -298,7 +301,7 @@
             <li><strong>Export:</strong> Export your data as CSV or PDF from the app's export options</li>
             <li><strong>Delete Records:</strong> Delete individual transactions and other records in the app</li>
             <li><strong>Delete Everything on a Device:</strong> Delete the app. To remove synced copies, also delete FLO's data from iCloud (see "iCloud Sync" above)</li>
-            <li><strong>Bank Connections:</strong> Disconnect linked accounts in the app</li>
+            <li><strong>Bank Connections:</strong> Disconnect linked accounts in the app when bank sync is available, or email us while it is paused</li>
             <li><strong>Data on Our Servers:</strong> To have your Plaid connection data, app user ID, and push notification token deleted from our backend, email us at <a href="mailto:flo.financeapp@gmail.com">flo.financeapp@gmail.com</a></li>
             <li><strong>Permissions:</strong> Manage location, camera, and notification permissions in iOS Settings > FLO</li>
         </ul>
